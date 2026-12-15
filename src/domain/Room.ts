@@ -1,42 +1,38 @@
-
+import type { NamedEntity } from "./NamedEntity";
 import { Device } from "./Device";
 
-export class Room {
-  private devices: Device[] = [];
+export class Room implements NamedEntity {
+  private static readonly MAX_DEVICES: number = 5;
 
-  constructor(private name: string) {}
+  private readonly name: string;
+  private devices: Map<string, Device>;
+
+  constructor(name: string) {
+    this.name = name;
+    this.devices = new Map<string, Device>();
+  }
 
   getName(): string {
     return this.name;
   }
 
   addDevice(device: Device): void {
-    if (this.devices.length >= 5) {
+    if (this.devices.size >= Room.MAX_DEVICES) {
       throw new Error("A room cannot contain more than 5 devices.");
     }
-
-    if (this.devices.some(d => d.getName() === device.getName())) {
+    if (this.devices.has(device.getName())) {
       throw new Error("A device with this name already exists in the room.");
     }
-
-    this.devices.push(device);
-    console.log(`${device.getName()} added to ${this.name}.`);
+    this.devices.set(device.getName(), device);
   }
 
   removeDevice(deviceName: string): void {
-    const index = this.devices.findIndex(
-      device => device.getName() === deviceName
-    );
-
-    if (index === -1) {
+    if (!this.devices.delete(deviceName)) {
       throw new Error("Device not found.");
     }
-
-    this.devices.splice(index, 1);
-    console.log(`${deviceName} removed from ${this.name}.`);
   }
 
   getDevices(): Device[] {
-    return [...this.devices];
+    return Array.from(this.devices.values());
   }
 }

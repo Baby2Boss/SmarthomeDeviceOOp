@@ -45,10 +45,10 @@ const bedroomLight = new Light("Bedroom Light");
 const thermostat = new Thermostat("Main Thermostat");
 const mainDoor = new DoorLock("Main Door", "1234");
 
-deviceService.addDevice("Living Room", livingLight);
-deviceService.addDevice("Bedroom", bedroomLight);
-deviceService.addDevice("Living Room", thermostat);
-deviceService.addDevice("Living Room", mainDoor);
+deviceService.addDevice("Owner","Living Room", livingLight);
+deviceService.addDevice("Owner","Bedroom", bedroomLight);
+deviceService.addDevice("Owner","Living Room", thermostat);
+deviceService.addDevice("Owner","Living Room", mainDoor);
 
 // ==========================================
 // 3. APPLICATION NOTIFICATIONS

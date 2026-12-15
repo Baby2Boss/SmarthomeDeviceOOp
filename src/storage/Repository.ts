@@ -1,41 +1,34 @@
-
-export interface NamedEntity {
-  getName(): string;
-}
+import type { NamedEntity } from "../domain/NamedEntity";
 
 export class Repository<T extends NamedEntity> {
-  private items: T[] = [];
+  private items: Map<string, T>;
+
+  constructor() {
+    this.items = new Map<string, T>();
+  }
 
   save(item: T): void {
-    const exists = this.items.some(
-      existing => existing.getName() === item.getName()
-    );
-
-    if (exists) {
+    if (this.items.has(item.getName())) {
       throw new Error("An item with this name already exists.");
     }
-
-    this.items.push(item);
-    console.log(`${item.getName()} saved successfully.`);
+    this.items.set(item.getName(), item);
   }
 
   findByName(name: string): T | undefined {
-    return this.items.find(item => item.getName() === name);
+    return this.items.get(name);
+  }
+
+  exists(name: string): boolean {
+    return this.items.has(name);
   }
 
   findAll(): T[] {
-    return [...this.items];
+    return Array.from(this.items.values());
   }
 
   delete(name: string): void {
-    const index = this.items.findIndex(
-      item => item.getName() === name
-    );
-
-    if (index === -1) {
+    if (!this.items.delete(name)) {
       throw new Error("Item not found.");
     }
-
-    this.items.splice(index, 1);
   }
 }
