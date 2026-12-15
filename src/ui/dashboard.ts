@@ -402,6 +402,53 @@ function renderDashboard(): void {
             ${rooms.map((room, index) => renderRoom(room, index)).join("")}
           </div>
         </section>
+                <!-- MANAGE DEVICES -->
+
+        <section class="manage-section" id="manage">
+          <div class="section-heading">
+            <div>
+              <p class="section-eyebrow">MANAGE</p>
+              <h2>Add or Remove a Device</h2>
+            </div>
+          </div>
+
+          <div class="manage-form">
+            <input id="new-device-name" type="text" placeholder="Device name" />
+
+            <select id="new-device-type">
+              <option value="light">Light</option>
+              <option value="thermostat">Thermostat</option>
+              <option value="doorlock">Door lock</option>
+            </select>
+
+            <select id="new-device-room">
+              ${rooms.map(room => `
+                <option value="${room.getName()}">${room.getName()}</option>
+              `).join("")}
+            </select>
+
+            <button id="add-device-button">Add device</button>
+          </div>
+
+          <div class="manage-list">
+            ${rooms.map(room => `
+              <div class="manage-room">
+                <h3>${room.getName()}</h3>
+                ${room.getDevices().map(device => `
+                  <div class="manage-item">
+                    <span>${device.getName()}</span>
+                    <button
+                      data-remove-device="${device.getName()}"
+                      data-room="${room.getName()}"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </section>
 
         <!-- DEVICES -->
 
@@ -486,6 +533,18 @@ function findDevice(name: string): Device | undefined {
 
   return undefined;
 }
+function createDevice(type: string, name: string): Device {
+  switch (type) {
+    case "light":
+      return new Light(name);
+    case "thermostat":
+      return new Thermostat(name);
+    case "doorlock":
+      return new DoorLock(name, "1234");
+    default:
+      throw new Error("Unknown device type.");
+  }
+}
 
 // ==========================================
 // 8. BUTTON EVENTS
@@ -499,6 +558,64 @@ function attachEventListeners(): void {
     renderDashboard();
     showMessage(`User role changed to ${currentRole}.`);
   });
+    const addButton = document.querySelector<HTMLButtonElement>(
+    "#add-device-button"
+  );
+
+  addButton?.addEventListener("click", () => {
+    const nameInput =
+      document.querySelector<HTMLInputElement>("#new-device-name");
+    const typeSelect =
+      document.querySelector<HTMLSelectElement>("#new-device-type");
+    const roomSelect =
+      document.querySelector<HTMLSelectElement>("#new-device-room");
+
+    if (!nameInput || !typeSelect || !roomSelect) return;
+
+    try {
+      const name = nameInput.value.trim();
+
+      if (name === "") {
+        throw new Error("Please enter a device name.");
+      }
+
+      const device = createDevice(typeSelect.value, name);
+      deviceService.addDevice(currentRole, roomSelect.value, device);
+
+      renderDashboard();
+      showMessage(`${name} added to ${roomSelect.value}.`);
+    } catch (error) {
+      showMessage(
+        error instanceof Error ? error.message : "Could not add the device.",
+        true
+      );
+    }
+  });
+
+  document
+    .querySelectorAll<HTMLButtonElement>("button[data-remove-device]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        const deviceName = button.dataset.removeDevice;
+        const roomName = button.dataset.room;
+
+        if (!deviceName || !roomName) return;
+
+        try {
+          deviceService.removeDevice(currentRole, roomName, deviceName);
+
+          renderDashboard();
+          showMessage(`${deviceName} removed from ${roomName}.`);
+        } catch (error) {
+          showMessage(
+            error instanceof Error
+              ? error.message
+              : "Could not remove the device.",
+            true
+          );
+        }
+      });
+    });
 
   document.querySelectorAll<HTMLButtonElement>("button[data-action]")
     .forEach(button => {
