@@ -1,9 +1,9 @@
 
-import { Light } from "../models/Light";
-import { Thermostat } from "../models/Thermostat";
-import { DoorLock } from "../models/DoorLock";
-import { Room } from "../models/Room";
-import { Device } from "../models/Device";
+import { Light } from "../domain/Light";
+import { Thermostat } from "../domain/Thermostat";
+import { DoorLock } from "../domain/DoorLock";
+import { Room } from "../domain/Room";
+import { Device } from "../domain/Device";
 
 import { DeviceService } from "../services/DeviceService";
 import { ComfortService, UserRole } from "../services/ComfortService";

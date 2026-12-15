@@ -1,6 +1,6 @@
 
-import { DoorLock } from "../models/DoorLock";
-import { Device } from "../models/Device";
+import { DoorLock } from "../domain/DoorLock";
+import { Device } from "../domain/Device";
 import { UserRole } from "./ComfortService";
 
 export class SecurityService {

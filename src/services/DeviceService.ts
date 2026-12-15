@@ -1,7 +1,7 @@
 
-import { Room } from "../models/Room";
-import { Device } from "../models/Device";
-import { Repository } from "../repositories/Repository";
+import { Room } from "../domain/Room";
+import { Device } from "../domain/Device";
+import { Repository } from "../storage/Repository";
 
 export class DeviceService {
   private rooms = new Repository<Room>();

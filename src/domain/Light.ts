@@ -1,6 +1,6 @@
 
 import { Device } from "./Device";
-import { Switchable } from "../interfaces/Switchable";
+import { Switchable } from "./Switchable";
 
 export class Light extends Device implements Switchable {
   private isOn: boolean = false;

@@ -1,6 +1,6 @@
 
-import { Light } from "../models/Light";
-import { Thermostat } from "../models/Thermostat";
+import { Light } from "../domain/Light";
+import { Thermostat } from "../domain/Thermostat";
 
 export type UserRole = "Owner" | "Guest";
 
