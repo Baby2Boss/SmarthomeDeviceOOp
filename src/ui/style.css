@@ -1016,3 +1016,17 @@ footer {
   color: #ff8a8a;
   cursor: pointer;
 }
+.status-section {
+  margin-top: 32px;
+  padding: 28px;
+  border-radius: 24px;
+  background: #111d33;
+  border: 1px solid #243350;
+}
+
+.status-report p {
+  margin: 4px 0;
+  color: #dbe4f5;
+  font-size: 14px;
+  white-space: pre;
+}

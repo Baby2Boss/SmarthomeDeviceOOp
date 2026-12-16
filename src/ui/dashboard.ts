@@ -402,6 +402,22 @@ function renderDashboard(): void {
             ${rooms.map((room, index) => renderRoom(room, index)).join("")}
           </div>
         </section>
+                <!-- HOME STATUS -->
+
+        <section class="status-section" id="status">
+          <div class="section-heading">
+            <div>
+              <p class="section-eyebrow">REPORT</p>
+              <h2>Home Status</h2>
+            </div>
+          </div>
+
+          <div class="status-report">
+            ${deviceService.getHomeStatus().map(line => `
+              <p>${line}</p>
+            `).join("")}
+          </div>
+        </section>
                 <!-- MANAGE DEVICES -->
 
         <section class="manage-section" id="manage">
